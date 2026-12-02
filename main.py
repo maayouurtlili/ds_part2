@@ -62,6 +62,20 @@ def ajouter_livre():
 
     livres.append(nouveau_livre)
     print("Livre ajoute avec succes !")
+def modifier_livre():
+    try:
+        id_livre = int(input("ID du livre a modifier : "))
+    except ValueError:
+        print("ID invalide !")
+        return
+
+    for livre in livres:
+        if livre["id"] == id_livre:
+            livre["titre"] = input("Nouveau titre : ")
+            print("Livre modifie avec succes !")
+            return
+
+    print("Livre introuvable !")
 def afficher_livres():
     if len(livres) == 0:
         print("Aucun livre disponible")
@@ -90,6 +104,28 @@ def marquer_lu():
         if livre["id"] == id_livre:
             livre["etat"] = "Lu"
             print("Livre marque comme lu !")
+            return
+
+    print("Livre introuvable !")
+
+def supprimer_livre():
+    try:
+        id_livre = int(input("ID du livre a supprimer : "))
+    except ValueError:
+        print("ID invalide !")
+        return
+
+    for livre in livres:
+        if livre["id"] == id_livre:
+            livre["etat"] = "Lu"
+            print("Livre marque comme lu !")
+            confirmation = input("Confirmer (oui/non) : ")
+
+            if confirmation.lower() == "oui":
+                livres.remove(livre)
+                print("Livre supprime avec succes !")
+            else:
+                print("Suppression annulee !")
             return
 
     print("Livre introuvable !")
@@ -127,6 +163,8 @@ while True:
     print("1. Ajouter un livre")
     print("2. Afficher les livres")
     print("3.rechercher un livre")
+    print("4. Modifier un livre")
+    print("5. Supprimer un livre")
     print("6. Marquer un livre comme lu")
     print("0. Quitter")
     choix = input("\nVotre choix : ")
@@ -136,6 +174,10 @@ while True:
         afficher_livres()
     elif choix=="3":
         rechercher()
+    elif choix == "4":
+        modifier_livre()
+    elif choix == "5":
+        supprimer_livre()
     elif choix == "6":
         marquer_lu()
     elif choix == "0":
